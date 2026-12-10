@@ -6,7 +6,7 @@ The workspace now starts in **LIVE** mode using Yahoo Finance's public NSE chart
 
 ## Run locally
 
-You’ll need Git, Node.js 20.9 or later, and npm. The app runs without an API key, database, broker account, or `.env` file.
+You’ll need Git, Node.js 22.12 or later, and npm. The app runs without an API key, database, broker account, or `.env` file.
 
 ```bash
 git clone https://github.com/rudrameher4545/Stock-data.git
