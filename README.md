@@ -1,26 +1,41 @@
 # Market Flow
 
-Market Flow is an independent, responsive market-terminal prototype built around a simple workflow: understand market participation, shortlist strong directional cash-equity stocks, inspect chronological order-block evidence, and record/review trades.
+Market Flow is a hackathon prototype for exploring the Indian equity market. It brings market breadth, directional stock rankings, chart evidence, and a trade journal into a single workspace.
 
 The workspace now starts in **LIVE** mode using Yahoo Finance's public NSE chart endpoint for the 218-symbol NSE F&O universe, plus NSE's public futures-OI endpoint for liquidity signals. It keeps an explicit **DEMO** fallback. It is not a licensed exchange-data product, not a trading service, and not affiliated with OrderBlock.
 
 ## Run locally
 
+You’ll need Git, Node.js 20.9 or later, and npm. The app runs without an API key, database, broker account, or `.env` file.
+
 ```bash
-npm install
+git clone https://github.com/rudrameher4545/Stock-data.git
+cd Stock-data
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000` (use `localhost`, not `127.0.0.1`, so Next.js dev resources load correctly). Node.js 20+ is recommended; verified with Node 26 and Next.js 16.
+Open [localhost:3000](http://localhost:3000). If port 3000 is busy, use the local URL printed in the terminal.
+
+## Quick demo for hackathon judges
+
+1. Open [the demo login](http://localhost:3000/login?demo=1) and click **Continue with demo account**. The shortcut signs you in without an account.
+2. Select **DEMO** in the workspace top bar. DEMO uses built-in sample data and works without a live market feed. The app starts in **LIVE** by default.
+3. Open **Terminal** and click a ranked stock to inspect its chart and order-block levels. Then open **X-Ray** to compare how stocks moved through the session.
+4. Open **Journal** to review the sample trades and their realised P&L, or use **Add trade** to try the workflow. Entries stay in your browser.
+
+[Terminal screenshot](screenshots/final-demo-terminal.png) · [Market X-Ray screenshot](screenshots/final-demo-xray.png)
+
+## Tests and production build
 
 ```bash
-npm test          # 40 liquidity, OI, X-Ray, universe, calculation, live-parser, chronology and journal checks
-npm run typecheck # TypeScript
-npm run build     # production build
-npm start         # serve the production build
+npm test
+npm run typecheck
+npm run build
+npm start
 ```
 
-No database, broker account or API key is required. `.env.example` documents future server-side configuration; no secret is used.
+`npm start` serves the production build. Stop the development server first if it’s using the same port.
 
 ## Data modes
 
@@ -53,7 +68,7 @@ This build uses a deliberately simple local sign-in, not production authenticati
 - The username is stored in `localStorage` as the local session. Refreshing retains it; Sign out clears it.
 - `/app` and `/admin` routes are guarded client-side. This is **not** a server security boundary.
 
-“Continue as demo trader” enters immediately. `/login?demo=1` pre-fills a demo identity.
+**Continue with demo account** enters immediately. `/login?demo=1` pre-fills a demo identity.
 
 ## Routes
 
