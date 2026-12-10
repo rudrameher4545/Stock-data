@@ -1,0 +1,15 @@
+import puppeteer from 'puppeteer-core';
+const browser=await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',args:['--no-sandbox']});
+const page=await browser.newPage(); await page.setViewport({width:1440,height:1000}); const errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:3100/login?demo=1',{waitUntil:'networkidle2',timeout:90000});
+await page.evaluate(()=>{[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Continue with demo account'))?.click()});
+await page.waitForFunction(()=>location.pathname==='/app');
+await page.goto('http://127.0.0.1:3100/app/xray',{waitUntil:'networkidle2',timeout:120000});
+await page.waitForSelector('.xray-svg',{timeout:90000}); await new Promise(r=>setTimeout(r,1800));
+const box=await page.$eval('.xray-svg',e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}});
+await page.mouse.move(box.x+box.w*0.45,box.y+box.h*0.35); await new Promise(r=>setTimeout(r,300));
+await page.mouse.move(box.x+box.w*0.55,box.y+box.h*0.45); await new Promise(r=>setTimeout(r,300));
+console.log('paths',await page.$$eval('.xray-svg path',p=>p.length),'tooltip',await page.evaluate(()=>!!document.querySelector('.xray-hover')));
+console.log('errors',errors);
+await browser.close();
